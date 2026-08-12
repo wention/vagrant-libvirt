@@ -168,6 +168,12 @@ module VagrantPlugins
               require 'vagrant/action/builtin/wait_for_communicator'
               b3.use WaitForCommunicator, [:running]
 
+              # Add cloud-init support
+              require 'vagrant/action/builtin/cloud_init_setup'
+              require 'vagrant/action/builtin/cloud_init_wait'
+              b3.use CloudInitSetup
+              b3.use CloudInitWait
+
               b3.use ForwardPorts
             end
           end
